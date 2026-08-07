@@ -39,11 +39,11 @@ If that listed your bucket, you are ready.
 | [05](tutorials/05-serverless-api/) | A full REST API | API Gateway + Lambda + DynamoDB | 23 | 75 min |
 | [06](tutorials/06-iam/) | Identity and secrets | IAM, STS, Secrets Manager | 23 | 70 min |
 | [07](tutorials/07-orchestration/) | Orchestration | Step Functions, EventBridge | 24 | 70 min |
-| 08 | Infrastructure as code | CloudFormation | | _in progress_ |
+| [08](tutorials/08-iac/) | Infrastructure as code | CloudFormation | 26 | 60 min |
 
 Every tutorial has command line steps, the same thing in both boto3 and the
 Node SDK, three exercises, and an honest account of where the emulator and real
-AWS part company. **150 checks passing** across the eight that are done.
+AWS part company. **176 checks passing** across all nine.
 
 ## Why local emulation
 

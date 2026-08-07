@@ -55,9 +55,9 @@ You need **Docker** (Floci is a container, and Lambda launches more containers),
 | [05](tutorials/05-serverless-api/) | A full REST API | API Gateway + Lambda + DynamoDB | 23 | 75 min |
 | [06](tutorials/06-iam/) | Identity and secrets | IAM, STS, Secrets Manager | 23 | 70 min |
 | [07](tutorials/07-orchestration/) | Orchestration | Step Functions, EventBridge | 24 | 70 min |
-| 08 | Infrastructure as code | CloudFormation | | _planned_ |
+| [08](tutorials/08-iac/) | Infrastructure as code | CloudFormation | 26 | 60 min |
 
-**150 checks passing**, on Windows locally and on Ubuntu in CI.
+**176 checks passing**, on Windows locally and on Ubuntu in CI.
 
 ## Why local emulation
 
@@ -145,6 +145,7 @@ tutorials/
   05-serverless-api/         README.md, verify.sh, function/, python/, node/
   06-iam/                    README.md, verify.sh, python/, node/
   07-orchestration/          README.md, verify.sh, function/, python/, node/
+  08-iac/                    README.md, verify.sh, templates/, python/, node/
 
 .github/workflows/verify.yml
 ```

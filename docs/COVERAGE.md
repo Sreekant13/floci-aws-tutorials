@@ -78,7 +78,7 @@ Legend: :white_check_mark: covered / :warning: partial, tutorial notes the gap /
 | API Gateway | :warning: | `05-serverless-api` | Routing, path params, query strings and bodies all work. Invoke URL differs, and no invoke permission is required. See below. |
 | IAM / STS / Secrets Manager | :warning: | `06-iam` | Policies stored and correctly simulated, but **never enforced**. KMS does not encrypt. See below. |
 | Step Functions / EventBridge | :warning: | `07-orchestration` | Execution is genuine. `Retry` is accepted and never run, and EventBridge cannot start a state machine. See below. |
-| CloudFormation | :white_check_mark: | `08-iac` | Stack create and describe confirmed |
+| CloudFormation | :warning: | `08-iac` | Multi-resource stacks, updates and deletes genuinely work. Resource properties are not validated, so nothing ever fails or rolls back. See below. |
 
 ## Known divergences from real AWS
 
@@ -112,6 +112,10 @@ Every row here must be quoted in the relevant tutorial's section 9.
 | Step Functions | Only the Lambda Task type was verified. Real Step Functions can call DynamoDB, SQS and many services directly. | Noted in `07-orchestration` |
 | EventBridge | **A Step Functions target is accepted but never fires.** `put-targets` returns `FailedEntryCount: 0` and no execution ever starts. SQS and Lambda targets both work. | Documented in `07-orchestration` and asserted in its `verify.sh`. Route through a Lambda that calls `start-execution` instead. |
 | EventBridge | Scheduled rules using `rate()` or `cron()` were not tested | Noted in `07-orchestration` as untested rather than working |
+| CloudFormation | **Resource properties are not validated.** A DynamoDB table whose `KeySchema` names an attribute absent from `AttributeDefinitions` is rejected outright by real AWS. Floci reports `CREATE_COMPLETE` and creates the table with an empty `AttributeDefinitions` list, a state real AWS would never permit. | Documented in `08-iac` section 8 and asserted in its `verify.sh`. `CREATE_COMPLETE` here does not mean the template is correct. |
+| CloudFormation | **No rollback**, because nothing fails. `ROLLBACK_IN_PROGRESS` and `ROLLBACK_COMPLETE` cannot be observed. | Noted in `08-iac`. Reading a failed stack event is a real skill this environment cannot teach. |
+| CloudFormation | Unknown resource types such as `AWS::Nonexistent::Service` are accepted and the stack still succeeds. `validate-template` also accepts them. | Noted in `08-iac`, which recommends `cfn-lint` instead. |
+| CloudFormation | Change sets partly present: `create-change-set` returns an id, but previewing and execution were not verified | Noted in `08-iac` as unverified rather than working |
 | All | No authentication. Any credential string is accepted. | Noted in `00-setup` |
 | All | No cost, quotas, throttling, or rate limiting | Noted in `00-setup` |
 
@@ -139,7 +143,11 @@ Not yet tested, and therefore not yet claimed anywhere in the tutorials:
   `Choice`, `Task`, `Wait`, `Map`, `Parallel`, `Succeed`, `Fail` and `Catch`
   all behave correctly, `Wait` really waits, and full execution history is
   available. `Retry` is the exception, see below.
-- CloudFormation stack updates, deletes, and rollback
+- ~~CloudFormation stack updates and deletes~~ - probed 2026-08-06 and
+  genuine. Multi-resource templates really provision, `!Sub`, `!Ref` and
+  `!GetAtt` work, parameters and outputs work, `update-stack` applies only
+  the difference, and `delete-stack` really removes the resources.
+  **Rollback cannot be probed at all**, because nothing ever fails.
 
 ## Windows toolchain traps
 
